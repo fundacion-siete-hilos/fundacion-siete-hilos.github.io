@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundación Siete Hilos · Derma VII</title>
+  <meta name="description" content="Fundación Siete Hilos: información cercana sobre la piel de mariposa (epidermólisis bullosa) y Derma VII. Proyecto universitario ficticio.">
+  <link rel="icon" href="assets/img/mascota/pose-frente.png">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link id="swiper-estilos" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- 0 · Cabecera fija -->
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="marca" href="#inicio" data-texto="sitio.nombre">Fundación Siete Hilos</a>
+      <div class="cabecera__mascota" id="hueco-mascota">
+        <img id="mascota-cabecera" data-img="mascota.frente" src="assets/img/mascota/pose-frente.png" alt="" width="265" height="249">
+      </div>
+    </div>
+    <nav class="menu" id="menu" aria-label="Menú principal" hidden>
+      <ul class="menu__lista" id="menu-lista"></ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- Intro con la mascota -->
+    <section class="intro" id="inicio" aria-labelledby="intro-titulo">
+      <!-- Mascota en capas de pie sobre su sombra (la anima js/animacion-mascota.js) -->
+      <div class="intro__mascota" id="mascota-intro">
+        <img class="intro__sombra" data-img="mascota.capas.sombra" src="assets/img/mascota/capas/sombra.png" alt="" width="265" height="249" fetchpriority="high">
+        <img class="intro__capa" data-img="mascota.capas.alaIzquierda" src="assets/img/mascota/capas/ala-izquierda.png" alt="" width="265" height="249" fetchpriority="high">
+        <img class="intro__capa" data-img="mascota.capas.alaDerecha" src="assets/img/mascota/capas/ala-derecha.png" alt="" width="265" height="249" fetchpriority="high">
+        <img class="intro__capa" data-img="mascota.capas.cuerpo" src="assets/img/mascota/capas/cuerpo-sin-sombra.png" alt="" width="265" height="249" fetchpriority="high">
+      </div>
+      <h1 class="intro__titulo" id="intro-titulo" data-texto="intro.titulo"></h1>
+      <p class="intro__texto" data-texto="intro.texto"></p>
+      <a class="intro__desliza" href="#descubre">
+        <span data-texto="intro.desliza"></span>
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- 1 · Descubre: slider de contenido (imagen + título + texto por slide) -->
+    <section class="seccion descubre" id="descubre" aria-label="Descubre">
+      <div class="contenedor descubre__rejilla">
+        <div class="descubre__slider aparecer">
+          <div class="swiper" id="slider" role="group" aria-roledescription="carrusel" aria-label="Descubre la piel de mariposa">
+            <div class="swiper-wrapper" id="slider-diapositivas"></div>
+            <button class="swiper-button-prev" type="button" aria-label="Slide anterior"></button>
+            <button class="swiper-button-next" type="button" aria-label="Slide siguiente"></button>
+          </div>
+          <div class="swiper-pagination descubre__puntos" id="slider-puntos"></div>
+        </div>
+        <div class="descubre__texto aparecer">
+          <!-- Anuncia el título del slide activo a los lectores de pantalla -->
+          <p class="solo-lector" id="descubre-anuncio" aria-live="polite"></p>
+          <div class="descubre__bloques" id="descubre-bloques"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Tarjetas + 3 · Panel dinámico -->
+    <section class="seccion tarjetas" aria-label="Cuidados, Derma VII y Conoce a Leo">
+      <div class="contenedor">
+        <!-- Las pestañas viven dentro de cada tarjeta; este tablist las reúne con aria-owns -->
+        <div id="pestanas" role="tablist" aria-label="Elige un tema"></div>
+        <div class="tarjetas__lista" id="tarjetas"></div>
+        <div class="paneles" id="paneles"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4 · Pie -->
+  <footer class="pie" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="contenedor">
+      <h2 id="contacto-titulo" data-texto="contacto.titulo"></h2>
+      <p class="pie__intro" data-texto="contacto.texto"></p>
+      <ul class="pie__redes" id="redes"></ul>
+      <p class="pie__aviso" data-texto="contacto.aviso"></p>
+      <p class="pie__firma">© <span data-texto="sitio.año"></span> <span data-texto="sitio.nombre"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/contenido.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
+  <script src="js/animacion-mascota.js"></script>
+</body>
+</html>
